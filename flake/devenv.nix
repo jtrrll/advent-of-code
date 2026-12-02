@@ -2,10 +2,14 @@
 {
   perSystem = {
     devenv.modules = [
-      {
-        containers = lib.mkForce { };
-        languages.nix.enable = true;
-      }
+      (
+        { pkgs, ... }:
+        {
+          containers = lib.mkForce { };
+          languages.nix.enable = true;
+          packages = [ pkgs.aoc-cli ];
+        }
+      )
     ];
   };
 }
