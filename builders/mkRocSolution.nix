@@ -50,9 +50,19 @@ mkSolution (
       inherit (args) version;
       inherit src;
       nativeBuildInputs = [ roc ];
-      buildPhase = ''
+      preBuild = ''
         export HOME=$TMPDIR
+      '';
+      buildPhase = ''
+        runHook preBuild
         roc build main.roc --output=solution ${replaceDependencyFlags}
+        runHook postBuild
+      '';
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        roc test main.roc ${replaceDependencyFlags}
+        runHook postCheck
       '';
       installPhase = ''
         install -D solution $out/bin/solution
