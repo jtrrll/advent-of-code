@@ -9,12 +9,12 @@ main! = |args| {
 	match part {
 		"1" => {
 			input = Str.from_utf8(Stdin.read_to_end!()?)?
-			numbers = input.trim().split_on("\n").map_try(U64.from_str)?
+			numbers = input.trim().split_on("\n").map_try(U32.from_str)?
 			Stdout.line!(solve_part_1(numbers).to_str())
 		}
 		"2" => {
 			input = Str.from_utf8(Stdin.read_to_end!()?)?
-			numbers = input.trim().split_on("\n").map_try(U64.from_str)?
+			numbers = input.trim().split_on("\n").map_try(U32.from_str)?
 			Stdout.line!(solve_part_2(numbers).to_str())
 		}
 		_ => {
@@ -24,7 +24,7 @@ main! = |args| {
 	}
 }
 
-solve_part_1 : List(U64) -> U64
+solve_part_1 : List(U32) -> U32
 solve_part_1 = |numbers| {
 	counts = numbers.fold(
 		Dict.empty(),
@@ -48,7 +48,7 @@ expect {
 	solve_part_1(numbers) == 186276
 }
 
-solve_part_2 : List(U64) -> U64
+solve_part_2 : List(U32) -> U32
 solve_part_2 = |numbers| {
 	counts = numbers.fold(
 		Dict.empty(),

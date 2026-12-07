@@ -22,7 +22,7 @@ main! = |args| {
 	}
 }
 
-solve_part_1 : Str -> Try(U64, [InvalidWaypoint(Str), BadUtf8({ problem : Str.Utf8Problem, index : U64 })])
+solve_part_1 : Str -> Try(U16, [InvalidWaypoint(Str), BadUtf8({ problem : Str.Utf8Problem, index : U64 })])
 solve_part_1 = |program| {
 	stops = program.to_utf8().map_try(|byte| Str.from_utf8([byte]))?
 	route = stops.fold_try(
@@ -44,7 +44,7 @@ expect solve_part_1("roygbv") == Ok(11)
 expect solve_part_1("vbgyor") == Ok(30)
 expect solve_part_1("vvvvvv") == Ok(35)
 
-solve_part_2 : Str -> Try(U64, [InvalidWaypoint(Str), BadUtf8({ problem : Str.Utf8Problem, index : U64 })])
+solve_part_2 : Str -> Try(U16, [InvalidWaypoint(Str), BadUtf8({ problem : Str.Utf8Problem, index : U64 })])
 solve_part_2 = |program| {
 	stops = program.to_utf8().map_try(|byte| Str.from_utf8([byte]))?
 	rearranged = stops.sort_by_reversed(|stop| waypoint_distance("r", stop).ok_or(0))
@@ -56,9 +56,9 @@ expect solve_part_2("vrvbvg") == Ok(33)
 expect solve_part_2("groovyyoyo") == Ok(55)
 expect solve_part_2("roygbvroygbvroygbv") == Ok(103)
 
-waypoint_distance : Str, Str -> Try(U64, [InvalidWaypoint(Str)])
+waypoint_distance : Str, Str -> Try(U16, [InvalidWaypoint(Str)])
 waypoint_distance = |start, end| {
-	position : Str -> Try(U64, [InvalidWaypoint(Str)])
+	position : Str -> Try(U16, [InvalidWaypoint(Str)])
 	position = |waypoint| match waypoint {
 		"r" => Ok(0)
 		"o" => Ok(1)
